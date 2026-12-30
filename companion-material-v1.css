@@ -1,0 +1,11 @@
+/* RPG Connect MDL v1.0.0 - Forged Iron. Background only.
+   Source: RPG-Connect@6927fe219f41e51232dc365e4f0e7407fc2d9e72
+   SHA-256: 482b7ec39d391ccb9e04f89c56b83da8a167eaa2dce527023ccb529afe6414e9 */
+body {
+  background-color: #08090b;
+  background-image: linear-gradient(180deg, rgba(8,9,10,.39), rgba(10,9,8,.50)), url("assets/materials/v1.0.0/forged-iron.webp");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
