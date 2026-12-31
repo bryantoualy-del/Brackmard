@@ -117,3 +117,17 @@
     font-size: .69rem;
   }
 }
+
+@media (min-width: 1050px) {
+  .premium-header .vitals .hpstat { grid-column: span 2 !important; }
+  .premium-header .vitals .stat { line-height: 1.15; }
+  .premium-header .vitals .stat small { white-space: normal; font-size: .61rem !important; }
+  .premium-header .vitals .stat b { font-size: .95rem !important; }
+  .premium-header .vitals .hp-main-row input,
+  .premium-header .vitals input {
+    font-size: .92rem !important;
+    height: 26px !important;
+    min-height: 26px !important;
+  }
+  .premium-header .vitals .hp-actions button { min-height: 24px !important; }
+}
