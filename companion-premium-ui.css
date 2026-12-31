@@ -1,0 +1,119 @@
+/* Local placement and semantic assets for the RPG Connect V1.0 components. */
+.premium-header .rpg-ds-characteristics {
+  --rpg-car-border: var(--line);
+  padding: 5px;
+  align-self: stretch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--premium-surface);
+}
+.rpg-ds-characteristics .rpg-ds-characteristics-heading {
+  padding-inline: 3px;
+  color: var(--premium-heading);
+  font-size: .73rem;
+  font-weight: 750;
+}
+.rpg-ds-characteristics .rpg-ds-characteristic > button {
+  min-width: 44px;
+  font-size: .68rem;
+  line-height: 1.15;
+  border: 1px solid var(--rpg-car-border);
+  border-radius: 5px;
+  color: var(--premium-text);
+  background: var(--premium-surface);
+}
+.rpg-ds-characteristic > button b { font-size: .76rem; }
+.rpg-ds-characteristic > strong b { font-size: .83rem; }
+[data-premium-stat] { --premium-icon-size: 15px; }
+[data-premium-stat]::before, [data-premium-command]::before,
+:is(#ecoAction,#ecoBonus,#ecoReaction,#ecoMove,#ecoConc) > b::before {
+  content: '';
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--premium-icon-size, 17px);
+  height: var(--premium-icon-size, 17px);
+  margin-inline-end: 4px;
+  vertical-align: middle;
+  background: var(--premium-icon) center / contain no-repeat;
+}
+[data-premium-stat]::before { width: 15px; height: 15px; margin-inline-end: 3px; }
+[data-premium-stat=hp] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/statistics/hp.webp'); }
+[data-premium-stat=armor] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/statistics/armor-class.webp'); }
+[data-premium-stat=initiative] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/statistics/initiative.webp'); }
+[data-premium-stat=speed], [data-premium-command=movement], #ecoMove > b { --premium-icon: url('assets/icons/gold/v1.0.1/webp/statistics/speed.webp'); }
+[data-premium-stat=mastery] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/statistics/proficiency.webp'); }
+[data-premium-stat=dc] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/statistics/spell-save-dc.webp'); }
+[data-premium-stat=hit-dice] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/statistics/hit-dice.webp'); }
+[data-premium-command=end-turn] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/actions/end-turn.webp'); }
+[data-premium-command=short-rest] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/actions/short-rest.webp'); }
+[data-premium-command=long-rest] { --premium-icon: url('assets/icons/gold/v1.0.1/webp/actions/long-rest.webp'); }
+#ecoAction > b { --premium-icon: url('assets/icons/shared/v1.0.0/action.economy.main.png'); }
+#ecoBonus > b { --premium-icon: url('assets/icons/shared/v1.0.0/action.economy.bonus.png'); }
+#ecoReaction > b { --premium-icon: url('assets/icons/shared/v1.0.0/action.economy.reaction.png'); color: #E879F9; }
+#ecoConc > b { --premium-icon: url('assets/icons/shared/v1.0.0/action.concentration.png'); }
+[data-premium-command=combat] { --premium-icon: url('assets/icons/shared/v1.0.0/nav.combat.png'); }
+[data-premium-command=spells] { --premium-icon: url('assets/icons/shared/v1.0.0/nav.grimoire.webp'); }
+[data-premium-command=social] { --premium-icon: url('assets/icons/shared/v1.0.0/nav.social.webp'); }
+[data-premium-command=journal] { --premium-icon: url('assets/icons/shared/v1.0.0/nav.journal.webp'); }
+[data-premium-command=inventory] { --premium-icon: url('assets/icons/shared/v1.0.0/nav.inventory.webp'); }
+[data-premium-command=group] { --premium-icon: url('assets/icons/shared/v1.0.0/nav.group.webp'); }
+[data-premium-command=target] { --premium-icon: url('assets/icons/shared/v1.0.0/ui.target.webp'); }
+[data-premium-command=save] { --premium-icon: url('assets/icons/shared/v1.0.0/ui.save.webp'); }
+[data-premium-command=undo] { --premium-icon: url('assets/icons/shared/v1.0.0/ui.undo.webp'); }
+[data-premium-command=close] { --premium-icon: url('assets/icons/shared/v1.0.0/ui.close.webp'); }
+
+@media (max-width: 480px) {
+  .premium-header .rpg-ds-characteristics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+:root {
+  --premium-surface: #151719;
+  --premium-text: #f5eadd;
+  --premium-heading: #e3c194;
+  --rpg-car-surface: linear-gradient(170deg,#25221f,#171719);
+}
+@media (min-width: 1050px) {
+  .app .top.premium-header {
+    grid-template-columns: minmax(0,.78fr) minmax(0,1.52fr) minmax(372px,1.4fr) !important;
+    gap: 7px;
+  }
+  .premium-header .identity { min-height: 0 !important; padding: 8px !important; }
+  .premium-header .identity .signature { width: 38px !important; height: 38px !important; }
+  .premium-header .identity-copy h1 { font-size: clamp(20px,2.4vw,31px); }
+  .app .premium-header .vitals {
+    grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+    padding: 5px !important;
+    gap: 4px !important;
+  }
+  .premium-header .vitals .hpstat { grid-column: span 2; }
+  .app .premium-header .vitals .stat { min-height: 0 !important; padding: 3px !important; }
+  .premium-header .vitals .hp-main-row { margin-top: 1px; }
+}
+@media (max-width: 1049px) {
+  .app .top.premium-header { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+.cc-turn-icon[data-premium-command]::before { content: none; }
+.cc-turn-icon[data-premium-command] {
+  background: var(--premium-icon) center / contain no-repeat;
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+.cc-turn-icon[data-premium-command=action] { --premium-icon: url('assets/icons/shared/v1.0.0/action.economy.main.png'); }
+.cc-turn-icon[data-premium-command=bonus] { --premium-icon: url('assets/icons/shared/v1.0.0/action.economy.bonus.png'); }
+.cc-turn-icon[data-premium-command=reaction] { --premium-icon: url('assets/icons/shared/v1.0.0/action.economy.reaction.png'); }
+.cc-turn-icon[data-premium-command=concentration] { --premium-icon: url('assets/icons/shared/v1.0.0/action.concentration.png'); }
+.cc-turn-reaction .cc-turn-label { color: #E879F9; }
+@media (min-width: 1050px) {
+  .premium-header .rpg-ds-characteristics-heading {
+    min-height: 20px;
+    padding-inline-end: 60px;
+  }
+  .rpg-connect .rpg-connect-launch {
+    min-height: 24px;
+    padding-block: 2px;
+    font-size: .69rem;
+  }
+}

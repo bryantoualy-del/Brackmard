@@ -13,7 +13,7 @@ const $=s=>document.querySelector(s);
 const nav=$('nav.tabs');if(!nav)return;
 const host=document.createElement('div');host.id='v3-root';host.innerHTML=`<nav class="v3-social-tabs" aria-label="Sections sociales" hidden><button type="button" data-v3-social-go="social">Profil</button><button type="button" data-v3-social-go="inventory">Inventaire</button></nav><section class="v3-panel" id="v3-social" hidden></section><section class="v3-panel" id="v3-inventory" hidden></section><section class="v3-panel" id="v3-notes" hidden></section><div class="v3-dock" aria-label="Navigation du compagnon"><button type="button" data-v3-go="combat">◇<span>Combat</span></button><button type="button" data-v3-go="powers">✦<span>Sorts &amp; pouvoirs</span></button><button type="button" data-v3-go="social">◈<span>Social</span></button><button type="button" data-v3-go="notes">▤<span>Journal</span></button></div><p class="v3-warning" role="alert" hidden></p><input type="file" id="v3-file" accept="application/json,.json" hidden><input type="file" id="v3-image-file" accept="image/*" hidden>`;
 const main=$('main')||nav.parentElement;main.appendChild(host);
-[['social','◈ Social'],['notes','▤ Journal']].forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.dataset.v3Tab=id;b.className=(nav.querySelector('button')?.className||'').replace(/\bactive\b/g,'').trim();b.textContent=label;nav.appendChild(b)});
+[['social','Social'],['notes','Journal']].forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.dataset.v3Tab=id;b.dataset.premiumCommand=id==='notes'?'journal':'social';b.className=(nav.querySelector('button')?.className||'').replace(/\bactive\b/g,'').trim();b.textContent=label;nav.appendChild(b)});
 function warn(message){const el=$('.v3-warning');if(!el)return;el.textContent=message;el.hidden=false;}
 if(blocked)warn('Sauvegarde V3 illisible : elle est conservée. Utilise « Export brut » pour la récupérer.');
 function go(id){const powers=id==='powers';if(id==='combat'||powers)id=cfg.combatTab||'combat';const secondary=['social','inventory','notes'].includes(id);document.body.classList.toggle('v3-secondary-view',secondary);if(secondary){
@@ -36,6 +36,7 @@ function roll(label,bonus){
   const msg=label+' : '+dice+' '+(bonus<0?'−':'+')+' '+Math.abs(bonus)+' = '+(n+bonus)+mode+(n===1?' · 1 naturel':n===20?' · 20 naturel':'');
   let out=$('#v3-roll');out.textContent=msg;out.hidden=false;window.CompanionSocialDice?.show({label,dice:b===null?a:[a,b],bonus,total:n+bonus,mode:socialMode});try{window.CompanionV3Log?.(msg);}catch{}
 }
+window.BrackCharacteristics = { profile: () => ({ ...cfg.social, masteredSaves: ['FOR', 'CON'] }), rollCheck: ability => roll('Test ' + ability, cfg.social.abilities[ability]) };
 let socialPane='skills';
 function renderSocial(){
  const s=cfg.social||{},abilities=s.abilities||{},saves=s.saves||{},skills=s.skills||{},extra=Array.isArray(s.extra)?s.extra:[];
