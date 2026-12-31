@@ -34,7 +34,7 @@ function roll(label,bonus){
   const dice=b===null?'d20 '+a:'d20 '+a+' / '+b+' → '+n;
   const mode=socialMode==='adv'?' · avantage':socialMode==='dis'?' · désavantage':'';
   const msg=label+' : '+dice+' '+(bonus<0?'−':'+')+' '+Math.abs(bonus)+' = '+(n+bonus)+mode+(n===1?' · 1 naturel':n===20?' · 20 naturel':'');
-  let out=$('#v3-roll');out.textContent=msg;out.hidden=false;window.CompanionSocialDice?.show({label,dice:b===null?a:[a,b],bonus,total:n+bonus,mode:socialMode});try{window.CompanionV3Log?.(msg);}catch{}
+  const out=$('#v3-roll');if(out){out.textContent=msg;out.hidden=false;}window.CompanionSocialDice?.show({label,dice:b===null?a:[a,b],bonus,total:n+bonus,mode:socialMode});try{window.CompanionV3Log?.(msg);}catch{}
 }
 window.BrackCharacteristics = { profile: () => ({ ...cfg.social, masteredSaves: ['FOR', 'CON'] }), rollCheck: ability => roll('Test ' + ability, cfg.social.abilities[ability]) };
 let socialPane='skills';
