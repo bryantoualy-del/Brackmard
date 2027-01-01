@@ -237,7 +237,7 @@ nav.tabs{display:flex!important;align-items:center!important;gap:5px!important;m
 <link rel="stylesheet" href="design-system/characteristics/v1.0.1/characteristics.css">
 <link rel="stylesheet" href="companion-premium-ui.css?v=1.0.0">
 </head>
-<body>
+<body data-ds-companion="brackmard">
 <div id="fxLayer" aria-hidden="true"></div>
 <div id="ribbon" onclick="handleRibbonClick(event)"><div class="rt" id="rtitle">Brack Mard</div><div class="rb" id="rbody"></div><div id="rActions" class="ribbon-actions"></div></div>
 <div id="hitModal" class="hit-modal" hidden><div class="hit-box"><div class="eyebrow" id="hitTitle">Jet d’attaque</div><div class="hit-roll" id="hitRoll">—</div><div class="hit-detail" id="hitDetail"></div><div class="hit-question">Est-ce que l’attaque touche ?</div><div class="hit-actions"><button id="hitNo" class="hit-no">Raté</button><button id="hitYes" class="hit-yes">Touché</button></div></div></div>
@@ -275,7 +275,7 @@ nav.tabs{display:flex!important;align-items:center!important;gap:5px!important;m
   <button class="tab active" data-tab="combat" data-premium-command="combat">Combat</button>
 </nav>
 
-<section id="combat" class="panel active"><details data-combat-saves><summary>Réglages des jets</summary></details>
+<section id="combat" class="panel active"><details data-combat-saves><summary>Effets</summary></details>
   <div class="combat-subtabs" role="tablist" aria-label="Sections de combat">
     <button type="button" class="combat-subtab active" data-combat-subtab="offense" aria-selected="true">Attaques</button>
     <button type="button" class="combat-subtab" data-combat-subtab="resources" aria-selected="false">Ressources</button>
@@ -592,6 +592,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('companion-offline.js').catch(error => console.warn('Cache hors ligne indisponible', error));
 }
 </script>
+<link rel="stylesheet" href="navigation-v1.css?v=1.0.0"><style>:root{--ds-nav-surface:#24201e;--ds-nav-edge:#6e5640;--ds-nav-selected:#59351e;--ds-nav-accent:#cb9b63;--ds-nav-ink:#f5eadd;}</style><script src="navigation-v1.js?v=1.0.0"></script>
 </body></html>
 
 
