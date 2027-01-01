@@ -217,7 +217,7 @@ nav.tabs{display:flex!important;align-items:center!important;gap:5px!important;m
 .vitals .hp-main-row label{width:62px!important;min-width:62px!important}.vitals .hp-main-row input{padding:2px!important;font-size:16px!important;appearance:textfield!important}.vitals input::-webkit-inner-spin-button,.signature-manual input::-webkit-inner-spin-button{display:none!important}.signature-manual input{appearance:textfield!important}.combat-ability{padding:2px 0!important}.weapon-seal img{background:transparent!important}.turnbar .turnmark{line-height:1.2!important}
 
 }
-</style><link rel="stylesheet" href="companion-v3.css?v=12.1"><link rel="stylesheet" href="social-dice.css?v=3"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=1"><link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=1"><link rel="manifest" href="site.webmanifest?v=1"><link rel="stylesheet" href="rpg-connect-client.css?v=rollback2330-1"><link rel="stylesheet" href="companion-turnbar.css?v=24-turns">
+</style><link rel="stylesheet" href="companion-v3.css?v=12.1"><link rel="stylesheet" href="social-dice.css?v=compact-v1"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=1"><link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=1"><link rel="manifest" href="site.webmanifest?v=1"><link rel="stylesheet" href="rpg-connect-client.css?v=rollback2330-1"><link rel="stylesheet" href="companion-turnbar.css?v=24-turns">
 <style id="next-turn-gold-v1">
 /* Tour suivant — accent doré commun aux Compagnons */
 .next{
@@ -234,22 +234,29 @@ nav.tabs{display:flex!important;align-items:center!important;gap:5px!important;m
 </style>
 <script src="rpg-dialogs.js?v=4-lot1-dialogs"></script>
 <link rel="stylesheet" href="companion-material-v1.css?v=1.0.0">
+<link rel="stylesheet" href="design-system/characteristics/v1.0.1/characteristics.css">
+<link rel="stylesheet" href="companion-premium-ui.css?v=1.0.0">
 </head>
-<body>
+<body data-ds-companion="brackmard">
 <div id="fxLayer" aria-hidden="true"></div>
 <div id="ribbon" onclick="handleRibbonClick(event)"><div class="rt" id="rtitle">Brack Mard</div><div class="rb" id="rbody"></div><div id="rActions" class="ribbon-actions"></div></div>
 <div id="hitModal" class="hit-modal" hidden><div class="hit-box"><div class="eyebrow" id="hitTitle">Jet d’attaque</div><div class="hit-roll" id="hitRoll">—</div><div class="hit-detail" id="hitDetail"></div><div class="hit-question">Est-ce que l’attaque touche ?</div><div class="hit-actions"><button id="hitNo" class="hit-no">Raté</button><button id="hitYes" class="hit-yes">Touché</button></div></div></div>
 <main class="app">
-<section class="top">
+<section class="top premium-header">
   <div class="identity">
     <div class="identity-copy"><div class="eyebrow">Compagnie Créole · Clan Mard</div><h1>Brack Mard</h1><p>Guerrier 11 · Maître de Guerre · Nain · bras de feu de Moradin</p></div>
     <div class="signature" aria-label="Emblème de Brack Mard" role="img"><img src="assets/emblem-transparent.png?v=2" alt=""></div>
   </div>
   <div class="vitals">
-    <div class="stat hpstat"><small>Points de vie</small><div class="hp-main-row"><label><span class="sr">PV actuels</span><input id="hp" class="num" type="number" min="0" max="114" value="114"></label><b id="healthMaxHp">/ 114</b></div><div class="hp-actions"><button class="mini" onclick="applyHpPrompt('damage')">Dégâts</button><button class="mini" onclick="applyHpPrompt('heal')">Soins</button></div></div>
-    <div class="stat tempstat"><small>PV temp</small><input id="tempHpInput" class="num temp-input" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="PV temporaires"><span id="tempHpSource" class="temp-source">aucun</span></div>
-    <div class="stat"><small>CA</small><b id="acValue">19</b></div><div class="stat"><small>Initiative</small><b>+1</b></div><div class="stat"><small>Vitesse</small><b>7,5 m</b></div><div class="stat"><small>PyroMerlin</small><b>+11</b></div><div class="stat"><small>DD manœuvres</small><b>17</b></div>
+    <div class="stat hpstat"><small data-premium-stat="hp">Points de vie</small><div class="hp-main-row"><label><span class="sr">PV actuels</span><input id="hp" class="num" type="number" min="0" max="114" value="114"></label><b id="healthMaxHp">/ 114</b></div><div class="hp-actions"><button class="mini" onclick="applyHpPrompt('damage')">Dégâts</button><button class="mini" onclick="applyHpPrompt('heal')">Soins</button></div></div>
+    <div class="stat tempstat"><small data-premium-stat="hp">PV temp</small><input id="tempHpInput" class="num temp-input" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="PV temporaires"><span id="tempHpSource" class="temp-source">aucun</span></div>
+    <div class="stat"><small data-premium-stat="armor">CA</small><b id="acValue">19</b></div><div class="stat"><small data-premium-stat="initiative">Initiative</small><b>+1</b></div><div class="stat"><small data-premium-stat="speed">Vitesse</small><b>7,5 m</b></div><div class="stat"><small>PyroMerlin</small><b>+11</b></div><div class="stat"><small>DD manœuvres</small><b>17</b></div>
+    <div class="stat"><small data-premium-stat="mastery">Maîtrise</small><b>+4</b></div>
+    <div class="stat"><small data-premium-stat="hit-dice">Dés de vie</small><b id="premiumHitDice">11</b></div>
   </div>
+  <section id="premiumCharacteristics" class="rpg-ds-characteristics" aria-labelledby="premiumCharacteristicsTitle">
+    <h2 id="premiumCharacteristicsTitle" class="rpg-ds-characteristics-heading">Caractéristiques</h2>
+  </section>
 </section>
 
 <section class="turnbar" id="turnbar" aria-label="Économie du tour">
@@ -265,10 +272,10 @@ nav.tabs{display:flex!important;align-items:center!important;gap:5px!important;m
 </section>
 
 <nav class="tabs" aria-label="Sections">
-  <button class="tab active" data-tab="combat">Combat</button>
+  <button class="tab active" data-tab="combat" data-premium-command="combat">Combat</button>
 </nav>
 
-<section id="combat" class="panel active"><details data-combat-saves><summary>JDS</summary><div role="group" aria-label="Jets de sauvegarde"><button type="button" data-combat-save="FOR">FOR</button><button type="button" data-combat-save="DEX">DEX</button><button type="button" data-combat-save="CON">CON</button><button type="button" data-combat-save="INT">INT</button><button type="button" data-combat-save="SAG">SAG</button><button type="button" data-combat-save="CHA">CHA</button></div></details>
+<section id="combat" class="panel active"><details data-combat-saves><summary>Effets</summary></details>
   <div class="combat-subtabs" role="tablist" aria-label="Sections de combat">
     <button type="button" class="combat-subtab active" data-combat-subtab="offense" aria-selected="true">Attaques</button>
     <button type="button" class="combat-subtab" data-combat-subtab="resources" aria-selected="false">Ressources</button>
@@ -347,6 +354,7 @@ const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n)+1;fun
 function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s){if(typeof s!=="object"||!Number.isFinite(s.hp)||!s.used)throw Error("Sauvegarde incompatible");state={...state,...s,used:{...state.used,...(s.used||{})}};if(Number(s.maxHp)===104){state.maxHp=114;state.hp=Math.min(114,Math.max(0,Number(s.hp)||0)+(Number(s.hp)>0?10:0));state.hitDice=Math.min(11,Math.max(0,Number(s.hitDice??10)+1));state.attacksLeft=Math.min(3,(Number(s.attacksLeft)||0)+1);state.attacksMax=3;}if(!Number.isFinite(state.round))state.round=state.turn||1;if(!['normal','adv','dis'].includes(state.rollMode))state.rollMode='normal'}}catch(e){CompanionStorage.block(KEY)}render()}function saveState(){if(!CompanionStorage.write(KEY,JSON.stringify(state)))return false;queueMicrotask(()=>window.CompanionAPI?.sync());return true}function addLog(t){state.log.unshift('T'+state.turn+' — '+t);state.log=state.log.slice(0,100);$('log').textContent=state.log.join('\n');saveState()}
 function ribbonTone(title,body){let t=String(title||'').toLowerCase(),b=String(body||'').toLowerCase(),x=t+' '+b;if(/dégâts reçus|pv perdus|pv perdu/.test(x))return'damage';if(/^(soins|second souffle|vigueur naine)$/.test(t)||/soins reçus|pv récupérés|pv rendus/.test(x))return'heal';if(/déjà|aucun|aucune|indisponible|épuis|raté|échec|impossible|invalide|rien à annuler|annul/.test(x))return'neutral';return'info'}
 function companionRestConfirm(kind,detail,apply){
+ if(window.CompanionCompact?.consumeRestConfirmation(kind)){apply();return;}
  let d=document.getElementById('companionRestConfirm');
  if(!d){
   let s=document.createElement('style');s.id='companionRestConfirmStyle';s.textContent=`
@@ -431,7 +439,7 @@ function renderCombatAbilities(){
   }
 }
 function abilityActivationFX(type){
-  if(FX_REDUCED)return;
+  if(FX_REDUCED||window.CompanionCompact?.enabled()===false)return;
   const key={surge:'surge',secondwind:'second',resource:'indom',dwarven:'dwarf',breath:'breath',command:'command',riposte:'riposte'}[type];
   const row=key&&document.querySelector('[data-quick-ability="'+key+'"]');if(!row)return;
   row.classList.remove('ability-activated');void row.offsetWidth;row.classList.add('ability-activated');
@@ -439,7 +447,7 @@ function abilityActivationFX(type){
 }
 function triggerFX(type,opts={}){
   abilityActivationFX(type);
-  if(FX_REDUCED)return;
+  if(FX_REDUCED||window.CompanionCompact?.enabled()===false)return;
   const layer=$('fxLayer'),cfg=FX_PRESETS[type]||FX_PRESETS.strike;
   if(!layer)return;
   while(layer.children.length>=4)layer.firstElementChild?.remove();
@@ -476,10 +484,10 @@ function hitFX(man,usePrecise,crit){
   triggerFX(crit?'crit':'strike');
   if(maneuver)window.setTimeout(()=>triggerFX(maneuver),crit?150:105);
 }
-function shakeScreen(type='gwm'){if(FX_REDUCED)return;document.body.classList.remove('fx-gwm-shake');void document.body.offsetWidth;document.body.classList.add('fx-gwm-shake');clearTimeout(document.body._shakeTimer);document.body._shakeTimer=window.setTimeout(()=>document.body.classList.remove('fx-gwm-shake'),420)}
+function shakeScreen(type='gwm'){if(FX_REDUCED||window.CompanionCompact?.enabled()===false)return;document.body.classList.remove('fx-gwm-shake');void document.body.offsetWidth;document.body.classList.add('fx-gwm-shake');clearTimeout(document.body._shakeTimer);document.body._shakeTimer=window.setTimeout(()=>document.body.classList.remove('fx-gwm-shake'),420)}
 function updateManeuverTheme(){let s=$('manSelect');if(!s)return;s.dataset.maneuver=s.value||''}
 function markAction(label){state.actionUsed=state.actionUsed?state.actionUsed+' + '+label:label}
-function render(){$('hp').max=state.maxHp||MAXHP;$('healthMaxHp').textContent='/ '+(state.maxHp||MAXHP);$('hp').value=state.hp;let tempInput=$('tempHpInput');if(tempInput&&document.activeElement!==tempInput)tempInput.value=state.tempHp||0;let tempSource=$('tempHpSource');if(tempSource)tempSource.textContent=state.tempHp?(state.tempSource||'source inconnue'):'aucun';$('turnNo').textContent=state.turn;$('roundNo').textContent=state.round||state.turn;$('turnDmg').textContent=state.turnDamage+' dégâts';$('attacksLeft').textContent=state.attacksLeft;let n=state.attacksLeft+(state.extraAction?3:0);$('attacksText').textContent=n+' '+(n===1?'frappe disponible':'frappes disponibles');$('gwmBonusBtn').classList.toggle('show',!!state.gwmBonus&&!state.used.bonus);$('gwmBonusBtn').disabled=state.used.bonus;document.querySelectorAll('[data-rollmode]').forEach(b=>b.classList.toggle('on',b.dataset.rollmode===state.rollMode));$('gwmBtn').classList.toggle('on',state.gwm);$('surgeValue').textContent=state.surge?'1 / 1':'UTILISÉ';$('secondValue').textContent=state.second?'1 / 1':'UTILISÉ';$('indomValue').textContent=state.indom?'1 / 1':'UTILISÉ';$('hdValue').textContent=state.hitDice+' d10';[['surge','surgeCard','surgeTop'],['second','secondCard','second'],['indom','indomCard','indom']].forEach(([k,c,b])=>{$(c).classList.toggle('used',!state[k]);$(b).disabled=!state[k]});$('dwarfCard').classList.toggle('used',state.hitDice<=0);$('dwarfBtn').disabled=state.hitDice<=0;$('surgeTop').disabled=!state.surge;$('breath').disabled=!state.breath;$('breathValue').textContent=state.breath?'1 / 1':'UTILISÉ';$('breathCard').classList.toggle('used',!state.breath);document.querySelectorAll('.aura-btn').forEach(b=>b.disabled=false);$('supPips').innerHTML='';for(let i=0;i<5;i++){let b=document.createElement('button');b.className='pip'+(i<state.sup?'':' off');b.onclick=()=>{state.sup=i<state.sup?i:i+1;render();saveState()};$('supPips').appendChild(b)}let eb=$('ecoBonus');eb.classList.toggle('used',state.used.bonus);eb.innerHTML='<b>BONUS</b><span>'+(state.used.bonus?(state.bonusUsed||'utilisée'):'libre')+'</span>';let er=$('ecoReaction');er.classList.toggle('used',state.used.reaction);er.innerHTML='<b>RÉACTION</b><span>'+(state.used.reaction?(state.reactionUsed||'utilisée'):'libre')+'</span>';let ea=$('ecoAction');ea.classList.toggle('used',state.used.action&&!state.extraAction);ea.classList.toggle('extra',state.extraAction);let actionText=state.actionUsed||'libre';if(state.actionUsed.includes('Attaquer'))actionText+=' • '+state.attacksLeft+' frappe'+(state.attacksLeft===1?'':'s')+' restante'+(state.attacksLeft===1?'':'s');if(state.extraAction)actionText+=' •  +1 action dispo';ea.innerHTML='<b>ACTION</b><span>'+actionText+'</span>';$('log').textContent=state.log.join('\n');renderCombatAbilities();renderSignature();screenFX();updateDamagePreview();saveState();window.CompanionV3?.syncEconomy()}
+function render(){$('premiumHitDice').textContent=state.hitDice;$('hp').max=state.maxHp||MAXHP;$('healthMaxHp').textContent='/ '+(state.maxHp||MAXHP);$('hp').value=state.hp;let tempInput=$('tempHpInput');if(tempInput&&document.activeElement!==tempInput)tempInput.value=state.tempHp||0;let tempSource=$('tempHpSource');if(tempSource)tempSource.textContent=state.tempHp?(state.tempSource||'source inconnue'):'aucun';$('turnNo').textContent=state.turn;$('roundNo').textContent=state.round||state.turn;$('turnDmg').textContent=state.turnDamage+' dégâts';$('attacksLeft').textContent=state.attacksLeft;let n=state.attacksLeft+(state.extraAction?3:0);$('attacksText').textContent=n+' '+(n===1?'frappe disponible':'frappes disponibles');$('gwmBonusBtn').classList.toggle('show',!!state.gwmBonus&&!state.used.bonus);$('gwmBonusBtn').disabled=state.used.bonus;document.querySelectorAll('[data-rollmode]').forEach(b=>b.classList.toggle('on',b.dataset.rollmode===state.rollMode));$('gwmBtn').classList.toggle('on',state.gwm);$('surgeValue').textContent=state.surge?'1 / 1':'UTILISÉ';$('secondValue').textContent=state.second?'1 / 1':'UTILISÉ';$('indomValue').textContent=state.indom?'1 / 1':'UTILISÉ';$('hdValue').textContent=state.hitDice+' d10';[['surge','surgeCard','surgeTop'],['second','secondCard','second'],['indom','indomCard','indom']].forEach(([k,c,b])=>{$(c).classList.toggle('used',!state[k]);$(b).disabled=!state[k]});$('dwarfCard').classList.toggle('used',state.hitDice<=0);$('dwarfBtn').disabled=state.hitDice<=0;$('surgeTop').disabled=!state.surge;$('breath').disabled=!state.breath;$('breathValue').textContent=state.breath?'1 / 1':'UTILISÉ';$('breathCard').classList.toggle('used',!state.breath);document.querySelectorAll('.aura-btn').forEach(b=>b.disabled=false);$('supPips').innerHTML='';for(let i=0;i<5;i++){let b=document.createElement('button');b.className='pip'+(i<state.sup?'':' off');b.onclick=()=>{state.sup=i<state.sup?i:i+1;render();saveState()};$('supPips').appendChild(b)}let eb=$('ecoBonus');eb.classList.toggle('used',state.used.bonus);eb.innerHTML='<b>BONUS</b><span>'+(state.used.bonus?(state.bonusUsed||'utilisée'):'libre')+'</span>';let er=$('ecoReaction');er.classList.toggle('used',state.used.reaction);er.innerHTML='<b>RÉACTION</b><span>'+(state.used.reaction?(state.reactionUsed||'utilisée'):'libre')+'</span>';let ea=$('ecoAction');ea.classList.toggle('used',state.used.action&&!state.extraAction);ea.classList.toggle('extra',state.extraAction);let actionText=state.actionUsed||'libre';if(state.actionUsed.includes('Attaquer'))actionText+=' • '+state.attacksLeft+' frappe'+(state.attacksLeft===1?'':'s')+' restante'+(state.attacksLeft===1?'':'s');if(state.extraAction)actionText+=' •  +1 action dispo';ea.innerHTML='<b>ACTION</b><span>'+actionText+'</span>';$('log').textContent=state.log.join('\n');renderCombatAbilities();renderSignature();screenFX();updateDamagePreview();saveState();window.CompanionV3?.syncEconomy()}
 $('hp').onchange=e=>{state.hp=Math.max(0,Math.min((state.maxHp||MAXHP),+e.target.value||0));render()};function hp(d){if(d<0&&state.tempHp>0){let absorb=Math.min(state.tempHp,-d);state.tempHp-=absorb;d+=absorb;if(state.tempHp===0)state.tempSource=''}state.hp=Math.max(0,Math.min((state.maxHp||MAXHP),state.hp+d));render()}function applyDamage(amount){let n=Math.max(0,Number(amount)||0);if(!n)return;let beforeHp=state.hp,beforeTemp=state.tempHp,rest=n;if(state.tempHp>0){let absorb=Math.min(state.tempHp,rest);state.tempHp-=absorb;rest-=absorb;if(state.tempHp===0)state.tempSource=''}state.hp=Math.max(0,state.hp-rest);let absorbed=beforeTemp-state.tempHp,actual=beforeHp-state.hp;triggerFX('damage');addLog('Dégâts reçus : '+n+(absorbed?' • '+absorbed+' absorbés par PV temporaires':'')+' • '+actual+' aux PV');ribbon('Dégâts reçus','−'+n+' annoncé'+(absorbed?' • '+absorbed+' absorbés':'')+'\nPV : '+state.hp+'/'+(state.maxHp||MAXHP));render()}
 function applyHealing(amount){let n=Math.max(0,Number(amount)||0);if(!n)return;let before=state.hp;state.hp=Math.min((state.maxHp||MAXHP),state.hp+n);let healed=state.hp-before;triggerFX('heal');addLog('Soins reçus : +'+healed+' PV');ribbon('Soins','+'+healed+' PV\nPV : '+state.hp+'/'+(state.maxHp||MAXHP));render()}
 async function applyHpPrompt(kind){let raw=(await RPGDialogs.prompt(kind==='damage'?'Combien de dégâts ?':'Combien de PV soignés ?','5'));if(raw===null)return;let n=Math.max(0,Number(raw)||0);kind==='damage'?applyDamage(n):applyHealing(n)}
@@ -548,11 +556,11 @@ window.__CompanionBridge.healthFeedback=r=>{const text=r.ok?r.results.map(x=>RPG
 window.__CompanionBridge.adjustTurnDamage=delta=>{state.turnDamage=Math.max(0,(Number(state.turnDamage)||0)+delta);render()};
 </script>
 
-<script src="companion-v3.js?v=4-lot3v2-final"></script><link rel="stylesheet" href="companion-feedback.css?v=audit1"><script src="companion-feedback.js?v=4-lot1-dialogs"></script>
+<script src="companion-v3.js?v=4-lot3v2-final"></script><link rel="stylesheet" href="companion-feedback.css?v=audit1"><script src="companion-feedback.js?v=compact-v1"></script>
 <script src="companion-api.js?v=5-table-free-1"></script>
 <script src="rpg-visual-types.js?v=2.3"></script>
-<script src="rpg-table-session.js?v=24-turns"></script><script src="rpg-resolution.js?v=5-table-free-1"></script><script src="rpg-connect-icon-registry.js?v=2.3"></script><script src="rpg-reactions.js?v=4-lot1-dialogs"></script><script src="rpg-concentration.js?v=20261014-lot4-final"></script><script src="rpg-player-saves.js?v=24-lot2-shared-blessing"></script>
-<script src="rpg-turn-start.js?v=24-turns"></script><script src="rpg-correction-schema.js?v=4-lot3v2"></script><script src="rpg-corrections.js?v=v5-undo-revision-2"></script><script src="rpg-connect-client.js?v=5-table-free-2"></script><script src="rpg-multi-target.js?v=4-lot1-dialogs"></script><script>window.RPGMultiTargetUIConfig={"bindings":[{"selector":"#breath","container":"#breathCard","source":"Souffle de la forge"}]};</script><script src="rpg-effective-damage.js?v=4-lot1-dialogs"></script><script src="rpg-multi-target-ui.js?v=4-lot1-dialogs"></script><script src="social-dice.js?v=4-lot1-dialogs"></script><script type="module" src="dice-engine.js?v=4-lot1-dialogs"></script><script src="companion-turnbar.js?v=24-turns"></script>
+<script src="rpg-table-session.js?v=compact-v1"></script><script src="rpg-resolution.js?v=5-table-free-1"></script><script src="rpg-connect-icon-registry.js?v=2.3"></script><script src="rpg-reactions.js?v=4-lot1-dialogs"></script><script src="rpg-concentration.js?v=20261014-lot4-final"></script><script src="rpg-player-saves.js?v=compact-v1"></script>
+<script src="rpg-turn-start.js?v=24-turns"></script><script src="rpg-correction-schema.js?v=4-lot3v2"></script><script src="rpg-corrections.js?v=compact-v1"></script><script src="rpg-connect-client.js?v=5-table-free-2"></script><script src="rpg-multi-target.js?v=4-lot1-dialogs"></script><script>window.RPGMultiTargetUIConfig={"bindings":[{"selector":"#breath","container":"#breathCard","source":"Souffle de la forge"}]};</script><script src="rpg-effective-damage.js?v=4-lot1-dialogs"></script><script src="rpg-multi-target-ui.js?v=4-lot1-dialogs"></script><script src="social-dice.js?v=compact-v1"></script><script type="module" src="dice-engine.js?v=compact-v1"></script><script src="companion-turnbar.js?v=ds-v1"></script>
 <script src="rpg-health.js?v=5-table-free-1"></script>
 <script>window.RPGOpportunityConfig=[{"id": "opportunity", "label": "Sentinelle · opportunité", "selector": "[onclick=\"reactionAttack('opportunity')\"]"}, {"id": "sentinel", "kind": "sentinel", "label": "Sentinelle · protéger un allié", "selector": "[onclick=\"reactionAttack('sentinel')\"]"}, {"id": "riposte", "kind": "riposte", "label": "Riposte", "selector": "[onclick=\"riposte()\"]"}];</script><script src="rpg-opportunities.js?v=4-lot1-dialogs"></script><script src="rpg-triggered-effects.js?v=4-lot1-dialogs"></script>
 <script src="mj-journal-model.js?v=4-lot1-dialogs"></script><script src="rpg-undo.js?v=v5-undo-revision-2"></script><script src="rpg-group.js?v=5-table-free-1"></script>
@@ -573,6 +581,20 @@ window.__CompanionBridge.adjustTurnDamage=delta=>{state.turnDamage=Math.max(0,(N
 <script>window.CompanionResultFocusConfig={name:"BRACK MARD",sources:["#ribbon .rb"],labels:["#rtitle"]};</script>
 <script src="companion-result-card.js?v=2.3"></script>
 <script src="./last-stand-visuals.js?v=1"></script>
+<script src="design-system/characteristics/v1.0.1/characteristics.js"></script>
+<script>
+window.RPGDesignCharacteristics.mount(document.getElementById('premiumCharacteristics'), {
+  ...window.BrackCharacteristics,
+  rollSave: ability => window.RPGPlayerSaves.prepareLocal(ability)
+});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('companion-offline.js').catch(error => console.warn('Cache hors ligne indisponible', error));
+}
+</script>
+<link rel="stylesheet" href="navigation-v1.css?v=1.0.0"><style>:root{--ds-nav-surface:#24201e;--ds-nav-edge:#6e5640;--ds-nav-selected:#59351e;--ds-nav-accent:#cb9b63;--ds-nav-ink:#f5eadd;}</style><script src="navigation-v1.js?v=1.0.0"></script>
+<link rel="stylesheet" href="compact-turn.css?v=1"><script src="compact-turn.js?v=1"></script><script>window.CompanionSaveUI.bind(".rpg-ds-characteristic button:last-child",(button,mode)=>window.RPGPlayerSaves.prepareQuick(button.closest(".rpg-ds-characteristic").querySelector("strong span").textContent.trim(),mode));</script>
 </body></html>
 
 
