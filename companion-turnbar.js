@@ -40,7 +40,7 @@ function boot(){
  const move=cell('cc-turn-move','movement','Mouvement','Disponible');
  const damage=cell('cc-turn-damage','','0 dégâts','ce tour');
  const conc=cell('cc-turn-conc','concentration','Concentration','—');
- const next=cell('cc-turn-next','end-turn','Suivant','');
+ const next=cell('cc-turn-next','end-turn','Tour suivant','');
  const local=cell('cc-turn-local','end-turn','Nouveau tour local','');local.hidden=true;
  const short=cell('cc-turn-rest','short-rest','Court','');
  const long=cell('cc-turn-rest','long-rest','Long','');
@@ -72,7 +72,7 @@ function boot(){
    const table=window.RPGTable?.active();
    local.hidden=!table;
    next.disabled=!!(table&&window.RPGTable.localEnded());
-   setText(next.querySelector('.cc-turn-label'),table?(next.disabled?'Tour terminé':'Fin de tour'):'Suivant');
+   setText(next.querySelector('.cc-turn-label'),table?(next.disabled?'Tour terminé':'Fin de tour'):'Tour suivant');
    const n=get(cfg.next);if(n){const label=txt(n);setText(next.querySelector('.cc-turn-state'),/spectre/i.test(label)?label.replace(/^↻\s*/,''):'')}
  }
  const mo=new MutationObserver(mutations=>{if(mutations.every(m=>bar.contains(m.target)))return;sync()});mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','disabled']});sync();
